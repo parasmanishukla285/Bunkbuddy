@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BunkBuddy | Attend Smart, Chill More</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-icon">✿</span><span>Bunk<span class="brand-accent">Buddy</span><small>ATTEND SMART, CHILL MORE.</small></span></a>
+      <div class="side-label">MENU</div>
+      <nav>
+        <a class="nav-link active" href="#dashboard">▦ <span>Dashboard</span></a>
+        <a class="nav-link" href="#subjects">▤ <span>My Subjects</span></a>
+        <a class="nav-link" href="#calendar">▦ <span>Attendance Calendar</span></a>
+      </nav>
+      <div class="sidebar-note">
+        <div class="note-flower">✿</div>
+        <b>Little reminder</b>
+        <p>One class at a time. Your future self is watching. ♡</p>
+      </div>
+      <div class="profile"><div class="avatar">S</div><div><b>Student</b><small>College life, balanced.</small></div><span>⌄</span></div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <div><p class="eyebrow">YOUR COLLEGE COMPANION ✨</p><h1>Hey there, <span>student!</span></h1><p class="subheading">Keep your attendance cute and under control.</p></div>
+        <button class="primary-btn" id="addSubjectBtn">＋ Add subject</button>
+      </header>
+
+      <section class="hero-card">
+        <div class="hero-copy"><span class="pill">✿ YOUR ATTENDANCE OVERVIEW</span><h2>You're doing <em>better</em><br>than you think.</h2><p>Small steps make a big difference. Keep showing up!</p></div>
+        <div class="hero-stat"><div class="ring" id="overallRing"><div><strong id="overallPercent">0%</strong><small>OVERALL</small></div></div><span class="ring-caption">Attendance score</span></div>
+        <div class="hero-doodle">✿</div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-icon lavender">▣</div><span>Total classes</span><strong id="totalClasses">0</strong><small>Across all subjects</small></article>
+        <article class="stat-card"><div class="stat-icon pink">♡</div><span>Classes attended</span><strong id="presentClasses">0</strong><small>You're making progress</small></article>
+        <article class="stat-card"><div class="stat-icon peach">☁</div><span>Classes missed</span><strong id="absentClasses">0</strong><small>Keep an eye on these</small></article>
+        <article class="stat-card"><div class="stat-icon mint">✧</div><span>Safe bunk balance</span><strong id="safeBunks">0</strong><small>Before falling below 75%</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel subjects-panel" id="subjects">
+          <div class="panel-heading"><div><p class="eyebrow">STAY ON TRACK</p><h3>Subject overview</h3></div><button class="text-btn" id="viewAllBtn">View all ↗</button></div>
+          <div id="subjectList" class="subject-list"><div class="empty-state">No subjects yet. Add your first subject to get started! 🌷</div></div>
+        </article>
+        <article class="panel forecast-panel">
+          <div class="panel-heading"><div><p class="eyebrow">PLAN YOUR DAY</p><h3>Bunk forecast</h3></div><span class="mini-sparkle">✦</span></div>
+          <div class="forecast-illustration">☁️　🌷　☁️</div>
+          <h4 id="forecastTitle">Your schedule is a blank canvas.</h4>
+          <p id="forecastText">Add subjects and attendance to see how many classes you can safely miss.</p>
+          <div class="forecast-tip"><span>💡</span><span><b>Buddy tip</b><br>Try to keep every subject at 75% or above.</span></div>
+        </article>
+      </section>
+
+      <section class="panel calendar-panel" id="calendar">
+        <div class="panel-heading"><div><p class="eyebrow">YOUR MONTH AT A GLANCE</p><h3>Attendance calendar</h3></div><div class="calendar-controls"><button id="prevMonth" aria-label="Previous month">‹</button><b id="monthLabel"></b><button id="nextMonth" aria-label="Next month">›</button></div></div>
+        <div class="calendar-legend"><span><i class="dot present-dot"></i> Present</span><span><i class="dot absent-dot"></i> Absent</span><span><i class="dot holiday-dot"></i> No entry</span></div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+      <footer>Made with ♡ for surviving college life. <span>BunkBuddy © 2026</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="subjectModal">
+    <form class="modal" id="subjectForm">
+      <button type="button" class="close-btn" id="closeModal">×</button>
+      <p class="eyebrow">BUILD YOUR TRACKER</p><h2>Add a subject</h2><p class="modal-sub">Enter your subject details to start tracking.</p>
+      <label>Subject name<input id="subjectName" type="text" placeholder="e.g. Mathematics" required maxlength="35"></label>
+      <div class="form-row"><label>Classes held<input id="classesHeld" type="number" min="0" value="0" required></label><label>Classes attended<input id="classesAttended" type="number" min="0" value="0" required></label></div>
+      <label>Attendance target (%)<input id="targetPercent" type="number" min="1" max="100" value="75" required></label>
+      <p class="form-error" id="formError"></p>
+      <button class="primary-btn full-btn" type="submit">Save subject ♡</button>
+    </form>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
