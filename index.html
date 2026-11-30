@@ -1,86 +1,314 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fffdf5" />
+  <meta name="description" content="BunkBuddy - A simple and aesthetic college attendance tracker." />
+
   <title>BunkBuddy | Attend Smart, Chill More</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
   <div class="app-shell">
+
     <aside class="sidebar">
-      <a class="brand" href="#"><span class="brand-icon">✿</span><span>Bunk<span class="brand-accent">Buddy</span><small>ATTEND SMART, CHILL MORE.</small></span></a>
+
+      <a class="brand" href="#">
+        <span class="brand-icon">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M24 5C27 13 35 13 43 16C35 19 27 22 24 43C21 22 13 19 5 16C13 13 21 13 24 5Z" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="24" cy="24" r="4" fill="currentColor"/>
+          </svg>
+        </span>
+
+        <span>
+          Bunk<span class="brand-accent">Buddy</span>
+          <small>ATTEND SMART, CHILL MORE.</small>
+        </span>
+      </a>
+
       <div class="side-label">MENU</div>
+
       <nav>
-        <a class="nav-link active" href="#dashboard">▦ <span>Dashboard</span></a>
-        <a class="nav-link" href="#subjects">▤ <span>My Subjects</span></a>
-        <a class="nav-link" href="#calendar">▦ <span>Attendance Calendar</span></a>
+        <a class="nav-link active" href="#dashboard">
+          <span class="nav-icon">▦</span>
+          <span>Dashboard</span>
+        </a>
+
+        <a class="nav-link" href="#subjects">
+          <span class="nav-icon">▤</span>
+          <span>My Subjects</span>
+        </a>
+
+        <a class="nav-link" href="#calendar">
+          <span class="nav-icon">▦</span>
+          <span>Attendance Calendar</span>
+        </a>
       </nav>
+
       <div class="sidebar-note">
-        <div class="note-flower">✿</div>
+        <div class="note-art">
+          <svg viewBox="0 0 100 70" fill="none" aria-hidden="true">
+            <path d="M50 63C50 48 49 33 49 14" stroke="#B89A46" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M49 39C35 24 21 31 25 42C32 49 43 45 49 39Z" fill="#D9E5B9" stroke="#9BAC79" stroke-width="1.2"/>
+            <path d="M50 49C64 34 78 39 75 51C68 57 57 55 50 49Z" fill="#D9E5B9" stroke="#9BAC79" stroke-width="1.2"/>
+            <path d="M49 15C41 9 43 2 50 5C57 2 59 9 51 15C59 18 55 25 50 22C45 25 41 18 49 15Z" fill="#F3D77E" stroke="#C7A54C" stroke-width="1.2"/>
+            <circle cx="50" cy="15" r="3" fill="#C49B3C"/>
+          </svg>
+        </div>
+
         <b>Little reminder</b>
-        <p>One class at a time. Your future self is watching. ♡</p>
+        <p>One class at a time. Your future self is watching.</p>
       </div>
-      <div class="profile"><div class="avatar">S</div><div><b>Student</b><small>College life, balanced.</small></div><span>⌄</span></div>
+
+      <div class="profile">
+        <div class="avatar">S</div>
+        <div>
+          <b>Student</b>
+          <small>College life, balanced.</small>
+        </div>
+        <span>⌄</span>
+      </div>
+
     </aside>
 
     <main class="main-content" id="dashboard">
+
       <header class="topbar">
-        <div><p class="eyebrow">YOUR COLLEGE COMPANION ✨</p><h1>Hey there, <span>student!</span></h1><p class="subheading">Keep your attendance cute and under control.</p></div>
+        <div>
+          <p class="eyebrow">YOUR COLLEGE COMPANION</p>
+          <h1>Hey there, <span>student!</span></h1>
+          <p class="subheading">Keep your attendance cute and under control.</p>
+        </div>
+
         <button class="primary-btn" id="addSubjectBtn">＋ Add subject</button>
       </header>
 
+      <!-- HERO SECTION -->
+
       <section class="hero-card">
-        <div class="hero-copy"><span class="pill">✿ YOUR ATTENDANCE OVERVIEW</span><h2>You're doing <em>better</em><br>than you think.</h2><p>Small steps make a big difference. Keep showing up!</p></div>
-        <div class="hero-stat"><div class="ring" id="overallRing"><div><strong id="overallPercent">0%</strong><small>OVERALL</small></div></div><span class="ring-caption">Attendance score</span></div>
-        <div class="hero-doodle">✿</div>
+
+        <div class="hero-copy">
+          <span class="pill">YOUR ATTENDANCE OVERVIEW</span>
+
+          <h2>You're doing <em>better</em><br>than you think.</h2>
+
+          <p>Small steps make a big difference. Keep showing up!</p>
+        </div>
+
+        <div class="hero-stat">
+          <div class="ring" id="overallRing">
+            <div>
+              <strong id="overallPercent">0%</strong>
+              <small>OVERALL</small>
+            </div>
+          </div>
+          <span class="ring-caption">Attendance score</span>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 260 230" fill="none">
+            <path d="M125 228C126 180 119 137 126 94" stroke="#B69A48" stroke-width="2" stroke-linecap="round"/>
+            <path d="M125 170C87 128 55 141 63 165C81 188 105 184 125 170Z" fill="#D9E6B8" stroke="#9DAC78" stroke-width="1.5"/>
+            <path d="M124 144C159 103 192 117 184 142C169 161 145 158 124 144Z" fill="#D9E6B8" stroke="#9DAC78" stroke-width="1.5"/>
+            <path d="M124 106C85 86 93 53 116 59C131 69 131 88 124 106Z" fill="#F3D77E" stroke="#C8A44A" stroke-width="1.5"/>
+            <path d="M126 106C111 67 140 46 154 65C159 85 143 100 126 106Z" fill="#F8E5A5" stroke="#C8A44A" stroke-width="1.5"/>
+            <path d="M126 105C151 73 181 87 171 108C156 123 137 117 126 105Z" fill="#F3D77E" stroke="#C8A44A" stroke-width="1.5"/>
+            <path d="M125 106C158 113 159 143 136 148C117 140 115 120 125 106Z" fill="#F8E5A5" stroke="#C8A44A" stroke-width="1.5"/>
+            <path d="M124 105C96 121 74 103 88 85C107 78 120 91 124 105Z" fill="#F3D77E" stroke="#C8A44A" stroke-width="1.5"/>
+            <circle cx="126" cy="106" r="9" fill="#C59B3B"/>
+            <path d="M38 225C40 201 34 184 20 174M38 225C39 205 52 194 66 191" stroke="#A7B687" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M194 225C194 203 205 189 219 181M194 225C190 205 179 198 164 194" stroke="#A7B687" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M19 174C8 157 21 147 33 157C41 169 31 179 19 174Z" fill="#D9E6B8"/>
+            <path d="M219 181C231 164 244 174 237 188C229 197 220 191 219 181Z" fill="#D9E6B8"/>
+            <circle cx="201" cy="49" r="3" fill="#D2B052"/>
+            <circle cx="55" cy="71" r="4" fill="#D2B052"/>
+            <path d="M200 64L203 72L211 75L203 78L200 86L197 78L189 75L197 72L200 64Z" fill="#E4C56E"/>
+          </svg>
+        </div>
+
       </section>
+
+      <!-- STATS -->
 
       <section class="stats-grid">
-        <article class="stat-card"><div class="stat-icon lavender">▣</div><span>Total classes</span><strong id="totalClasses">0</strong><small>Across all subjects</small></article>
-        <article class="stat-card"><div class="stat-icon pink">♡</div><span>Classes attended</span><strong id="presentClasses">0</strong><small>You're making progress</small></article>
-        <article class="stat-card"><div class="stat-icon peach">☁</div><span>Classes missed</span><strong id="absentClasses">0</strong><small>Keep an eye on these</small></article>
-        <article class="stat-card"><div class="stat-icon mint">✧</div><span>Safe bunk balance</span><strong id="safeBunks">0</strong><small>Before falling below 75%</small></article>
+
+        <article class="stat-card">
+          <div class="stat-icon lavender">▣</div>
+          <span>Total classes</span>
+          <strong id="totalClasses">0</strong>
+          <small>Across all subjects</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon pink">✓</div>
+          <span>Classes attended</span>
+          <strong id="presentClasses">0</strong>
+          <small>You're making progress</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon peach">×</div>
+          <span>Classes missed</span>
+          <strong id="absentClasses">0</strong>
+          <small>Keep an eye on these</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon mint">✧</div>
+          <span>Safe bunk balance</span>
+          <strong id="safeBunks">0</strong>
+          <small>Before falling below target</small>
+        </article>
+
       </section>
+
+      <!-- SUBJECTS AND FORECAST -->
 
       <section class="content-grid">
+
         <article class="panel subjects-panel" id="subjects">
-          <div class="panel-heading"><div><p class="eyebrow">STAY ON TRACK</p><h3>Subject overview</h3></div><button class="text-btn" id="viewAllBtn">View all ↗</button></div>
-          <div id="subjectList" class="subject-list"><div class="empty-state">No subjects yet. Add your first subject to get started! 🌷</div></div>
+
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">STAY ON TRACK</p>
+              <h3>Subject overview</h3>
+            </div>
+
+            <button class="text-btn" id="viewAllBtn">View all ↗</button>
+          </div>
+
+          <div id="subjectList" class="subject-list">
+            <div class="empty-state">No subjects yet. Add your first subject to get started.</div>
+          </div>
+
         </article>
+
         <article class="panel forecast-panel">
-          <div class="panel-heading"><div><p class="eyebrow">PLAN YOUR DAY</p><h3>Bunk forecast</h3></div><span class="mini-sparkle">✦</span></div>
-          <div class="forecast-illustration">☁️　🌷　☁️</div>
+
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">PLAN YOUR DAY</p>
+              <h3>Bunk forecast</h3>
+            </div>
+
+            <span class="mini-sparkle">✧</span>
+          </div>
+
+          <div class="forecast-art" aria-hidden="true">
+            <svg viewBox="0 0 220 130" fill="none">
+              <path d="M110 116C110 88 108 63 111 34" stroke="#A7AD78" stroke-width="2" stroke-linecap="round"/>
+              <path d="M110 85C83 59 61 68 67 86C80 101 99 96 110 85Z" fill="#DCE8C1" stroke="#A7AD78" stroke-width="1.3"/>
+              <path d="M110 68C136 42 157 51 152 69C140 84 123 81 110 68Z" fill="#DCE8C1" stroke="#A7AD78" stroke-width="1.3"/>
+              <path d="M110 39C92 25 100 9 111 15C124 9 131 25 112 39C130 43 124 57 111 49C97 57 91 43 110 39Z" fill="#F3D77E" stroke="#C7A54C" stroke-width="1.3"/>
+              <circle cx="111" cy="38" r="4" fill="#C49B3C"/>
+              <path d="M37 40C37 31 45 25 54 27C58 15 78 17 81 30C91 30 96 37 95 44H37C30 44 30 40 37 40Z" fill="#F1E9D4" stroke="#C9BD9D" stroke-width="1.2"/>
+              <path d="M148 104C148 95 156 89 165 91C169 79 189 81 192 94C202 94 207 101 206 108H148C141 108 141 104 148 104Z" fill="#F1E9D4" stroke="#C9BD9D" stroke-width="1.2"/>
+            </svg>
+          </div>
+
           <h4 id="forecastTitle">Your schedule is a blank canvas.</h4>
+
           <p id="forecastText">Add subjects and attendance to see how many classes you can safely miss.</p>
-          <div class="forecast-tip"><span>💡</span><span><b>Buddy tip</b><br>Try to keep every subject at 75% or above.</span></div>
+
+          <div class="forecast-tip">
+            <span class="tip-icon">i</span>
+            <span><b>Buddy tip</b><br>Try to keep every subject at 75% or above.</span>
+          </div>
+
         </article>
+
       </section>
 
+      <!-- CALENDAR -->
+
       <section class="panel calendar-panel" id="calendar">
-        <div class="panel-heading"><div><p class="eyebrow">YOUR MONTH AT A GLANCE</p><h3>Attendance calendar</h3></div><div class="calendar-controls"><button id="prevMonth" aria-label="Previous month">‹</button><b id="monthLabel"></b><button id="nextMonth" aria-label="Next month">›</button></div></div>
-        <div class="calendar-legend"><span><i class="dot present-dot"></i> Present</span><span><i class="dot absent-dot"></i> Absent</span><span><i class="dot holiday-dot"></i> No entry</span></div>
+
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">YOUR MONTH AT A GLANCE</p>
+            <h3>Attendance calendar</h3>
+          </div>
+
+          <div class="calendar-controls">
+            <button id="prevMonth" aria-label="Previous month">‹</button>
+            <b id="monthLabel"></b>
+            <button id="nextMonth" aria-label="Next month">›</button>
+          </div>
+        </div>
+
+        <div class="calendar-legend">
+          <span><i class="dot present-dot"></i> Present</span>
+          <span><i class="dot absent-dot"></i> Absent</span>
+          <span><i class="dot holiday-dot"></i> No entry</span>
+        </div>
+
         <div class="calendar-grid" id="calendarGrid"></div>
+
       </section>
-      <footer>Made with ♡ for surviving college life. <span>BunkBuddy © 2026</span></footer>
+
+      <footer>
+        <span>Made with care for surviving college life.</span>
+        <span>BunkBuddy © 2026</span>
+      </footer>
+
     </main>
   </div>
 
+  <!-- ADD SUBJECT MODAL -->
+
   <div class="modal-backdrop" id="subjectModal">
+
     <form class="modal" id="subjectForm">
-      <button type="button" class="close-btn" id="closeModal">×</button>
-      <p class="eyebrow">BUILD YOUR TRACKER</p><h2>Add a subject</h2><p class="modal-sub">Enter your subject details to start tracking.</p>
-      <label>Subject name<input id="subjectName" type="text" placeholder="e.g. Mathematics" required maxlength="35"></label>
-      <div class="form-row"><label>Classes held<input id="classesHeld" type="number" min="0" value="0" required></label><label>Classes attended<input id="classesAttended" type="number" min="0" value="0" required></label></div>
-      <label>Attendance target (%)<input id="targetPercent" type="number" min="1" max="100" value="75" required></label>
+
+      <button type="button" class="close-btn" id="closeModal" aria-label="Close">×</button>
+
+      <p class="eyebrow">BUILD YOUR TRACKER</p>
+      <h2>Add a subject</h2>
+      <p class="modal-sub">Enter your subject details to start tracking.</p>
+
+      <label>
+        Subject name
+        <input id="subjectName" type="text" placeholder="e.g. Mathematics" required maxlength="35">
+      </label>
+
+      <div class="form-row">
+
+        <label>
+          Classes held
+          <input id="classesHeld" type="number" min="0" value="0" required>
+        </label>
+
+        <label>
+          Classes attended
+          <input id="classesAttended" type="number" min="0" value="0" required>
+        </label>
+
+      </div>
+
+      <label>
+        Attendance target (%)
+        <input id="targetPercent" type="number" min="1" max="100" value="75" required>
+      </label>
+
       <p class="form-error" id="formError"></p>
-      <button class="primary-btn full-btn" type="submit">Save subject ♡</button>
+
+      <button class="primary-btn full-btn" type="submit">Save subject</button>
+
     </form>
   </div>
-  <div class="toast" id="toast"></div>
+
+  <div class="toast" id="toast" role="status"></div>
+
   <script src="script.js"></script>
+
 </body>
 </html>
